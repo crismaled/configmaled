@@ -1,0 +1,146 @@
+*{
+        /*background: #212336;*/	
+	/*color: #ffffff;*/
+	/*background-color: rgba(30, 30, 30, 0.4);
+	background: rgba(30, 30, 30, 0.4);*/
+}
+
+tooltip {
+	background-color: #1B1A28;
+}
+
+tooltip label {	
+	background-color: #1B1A28;
+}
+
+#waybar {
+	background: transparent; /*#1B1A28;*/
+	/*background-color: rgba(30, 30, 30, 0.4);*/
+	/*background: rgba(30, 30, 30, 0.4);*/
+	border-radius: 10px 0px 10px 0px;
+	
+}
+
+#workspaces {
+	background: #1B1A28;
+	background-color: rgba(30, 30, 30, 0.4);
+	background: rgba(30, 30, 30, 0.4);
+	/*border-top-left-radius: 30px;
+	border-bottom-left-radius: 30px;
+	border-top-right-radius: 30px;
+	border-bottom-right-radius: 30px;*/
+	/*border-top-left-radius: 40em 2em;
+	border-top-right-radius: 40em 2em;
+	border-bottom-right-radius: 2em 10em;
+	border-bottom-left-radius: 2em 10em;*/
+	border: 2px outset #007bff;
+}
+
+#memory {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#custom-storage {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#cpu {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#temperature {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#tray {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#mpris {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#pulseaudio {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#battery {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#backlight {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#clock {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-wallpaper {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-updates {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-power {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-launcher {
+        padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-theme-toggle {
+	padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+        border-radius: 8px;
+}
+
+#custom-apagar,#custom-reiniciar,#custom-sesion,#custom-suspender,#custom-bloquear {
+        padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+        border-radius: 8px;
+}

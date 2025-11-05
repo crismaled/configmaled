@@ -1,0 +1,151 @@
+/* ========== COLORES DEFINIDOS ========== */
+@define-color eclipseelixir #22133a;
+@define-color hsky #ff2266;
+@define-color cerisered #db3064;
+@define-color lustylips #ff2266;
+@define-color hyellow #ffa600;
+@define-color base #222330;
+@define-color mantle #e6e9ef;
+@define-color crust #dce0e8;
+@define-color surface0 #ccd0da;
+@define-color surface1 #bcc0cc;
+@define-color surface2 #acb0be;
+@define-color text #ffffff;
+
+@define-color red #d20f39;
+@define-color maroon #e64553;
+@define-color peach #fe640b;
+@define-color yellow #df8e1d;
+@define-color green #40a02b;
+@define-color teal #179299;
+@define-color sky #04a5e5;
+@define-color sapphire #209fb5;
+@define-color blue #1e66f5;
+@define-color lavender #7287fd;
+
+/* ========== CONFIGURACIÓN GLOBAL ========== */
+
+*{
+        margin: 0px 6px 0px 6px;
+        border-radius: 16px;
+        border-bottom: 6px #98123a;
+        font-family: "Hack Nerd Font";
+        /*font-size: 14px;*/
+        padding: 0px 0px 0px 0px;
+}
+
+#waybar {
+        background: transparent;
+        margin: 0px 6px 0px 6px;
+        border-radius: 16px;
+        /*border-bottom: 6px #98123a;*/
+        font-family: "Hack Nerd Font", monospace;
+        /*font-size: 14px;*/
+        padding: 0px 0px 0px 0px;
+}
+
+
+/* ========== GRUPOS PERSONALIZADOS ==========*/
+
+#mleft {
+        padding-left: 10px;
+        padding-right: 10px;
+        border-radius: 16px;
+        background: alpha(@eclipseelixir,0.8);
+}
+
+#mmid {
+        padding-left: 20px;
+        padding-right: 20px;
+        border-radius: 16px;
+        background: alpha(@eclipseelixir,0.8);
+}
+
+#mright {
+        padding-left: 10px;
+        padding-right: 10px;
+        border-radius: 16px;
+        background: alpha(@eclipseelixir,0.8);
+        transition: all 1.5s ease-in-out;
+        
+}
+
+/* ========== TOOLTIP ==========*/
+
+tooltip {
+    background: alpha(@eclipseelixir,0.8);
+    border: 1px solid @surface0;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 6px 10px;
+}
+
+/* ========== INDIVIDUAL ==========*/
+
+#mpris {
+	padding-left: 30px;
+        padding-right: 30px;
+        background: alpha(@eclipseelixir,0.8);
+}
+
+#tray {
+        background: alpha(@eclipseelixir,0.8);
+}
+
+#off:hover {
+	background: @cerisered;
+        transition: all 0.5s ease-in-out;
+}
+
+#tray> *:hover {
+	background-color: @cerisered;
+	border-radius: 16px;
+	transition: all 0.3s ease;
+	padding-left: 30px;
+        padding-right: 30px;
+	margin-left: 20px;
+}
+
+#mmid :hover {
+	background-color: alpha(@lustylips,0.8);
+	border-radius: 16px;
+	transition: all 0.3s ease;
+	padding-left: 10px;
+        padding-right: 10px;
+}
+
+#launcher :hover {
+	background-color: alpha(@lustylips,0.8);
+	border-radius: 16px;
+	transition: all 0.3s ease;
+	/*padding-left: 12px;
+        padding-right: 10px;*/
+}
+
+/* ========== MÓDULOS ========== */
+
+
+
+
+#workspaces,
+#clock,
+#battery,
+/*#memory,
+#cpu,
+#temperature,*/
+#backlight,
+#pulseaudio,
+#mpris,
+#custom-launcher,
+#custom-updates,
+#custom-wallpaper
+#custom-theme-toggle,
+#custom-apagar,
+#custom-reiniciar,
+#custom-sesion,
+#custom-suspender,
+#custom-bloquear {
+	padding-left: 5px;
+        padding-right: 5px;
+}

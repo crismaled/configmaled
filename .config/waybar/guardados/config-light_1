@@ -1,0 +1,311 @@
+
+{
+      /*"layer": "top",
+      "width": 1800,
+      "margin-top": 1,
+      "margin-bottom": -5,*/
+
+//Modules layout
+
+	"modules-left": ["custom/launcher","group/hardware","mpris","group/g4"],
+        "modules-center": ["sway/workspaces","wlr/taskbar"],
+        "modules-right": ["custom/updates","tray","group/sys","custom/wallpaper","custom/theme-toggle","group/off"],
+
+
+// Sourced modules
+
+	"custom/1": {
+		"format": "  ",
+	},
+
+	"custom/2": {
+		"format": "  ",
+	},
+
+	"custom/3": {
+		"format": "  ",
+	},
+
+	"group/g4": {
+		"orientation": "horizontal",
+		"initial_state": "expanded",
+		"collapse": false, 
+                "modules": [
+                        "custom/1",
+                        "custom/2",
+                        "custom/3",
+			"group/g5",
+                ]
+},
+
+		"group/g5": {
+		"orientation": "horizontal",
+                "format": "qwe",
+                "drawer": {
+                "transition-duration": 500,
+                "transition-left-to-right": false
+                }, 
+                "modules": [
+                        "custom/1",
+                        "custom/2",
+                        "custom/3",
+                ]
+},
+
+	"wlr/taskbar": {
+	"tooltip-format": "{title}",
+        "format": "{icon}",
+        "on-click": "minimize-raise",
+	"active-workspace-only": true,
+    },
+
+	"custom/apagar": {
+                //"on-click": "bash -c 'zenity --question --text=\"¿Apagar el sistema?\" --window-icon=system-shutdown && systemctl poweroff'",
+		"on-click": "bash -c 'printf \"Sí\\nNo\" | fuzzel -d -p \"¿Apagar el sistema? \" --width 15 --lines 2 | grep -q \"Sí\" && systemctl poweroff'",
+		"tooltip-format": "Apagar",
+                "format": ""
+        },
+
+		"custom/reiniciar": {
+                //"on-click": "bash -c 'zenity --question --text=\"¿Reiniciar el sistema?\" --window-icon=system-reboot && systemctl reboot'",
+		"on-click": "bash -c 'printf \"Sí\\nNo\" | fuzzel -d -p \"¿Reiniciar el sistema? \" --width 15 --lines 2 | grep -q \"Sí\" && systemctl reboot'",
+		"tooltip-format": "Reiniciar",
+                "format": ""
+        },
+
+		"custom/sesion": {
+                //"on-click": "bash -c 'zenity --question --text=\"¿Cerrar la sesión?\" --window-icon=system-log-out && swaymsg exit'",
+		"on-click": "bash -c 'printf \"Sí\\nNo\" | fuzzel -d -p \"¿Cerrar la sesión? \" --width 15 --lines 2 | grep -q \"Sí\" && swaymsg exit'",
+		"tooltip-format": "Cerrar Sesión",
+                "format": "󰍃"
+        },
+
+		"custom/suspender": {
+                //"on-click": "bash -c 'zenity --question --text=\"¿Suspender el sistema?\" --window-icon=weather-clear-night && systemctl suspend'",
+		"on-click": "bash -c 'printf \"Sí\\nNo\" | fuzzel -d -p \"¿Suspender el sistema? \" --width 15 --lines 2 | grep -q \"Sí\" && systemctl suspend'",
+		"tooltip-format": "Suspender",
+                "format": ""
+        },
+
+		"custom/bloquear": {
+                //"on-click": "bash -c 'zenity --question --text=\"¿Bloquear la sesión?\" --window-icon=system-lock-screen && swaylock'",
+		"on-click": "bash -c 'printf \"Sí\\nNo\" | fuzzel -d -p \"¿Bloquear el sistema? \" --width 15 --lines 2 | grep -q \"Sí\" && swaylock'",
+		"tooltip-format": "Bloquear",
+                "format": ""
+        },
+
+        "group/off": {
+                "orientation": "horizontal",
+                "format": "qwe",
+                "drawer": {
+                "transition-duration": 500,
+                "transition-left-to-right": false
+                },
+                "modules": [
+                        "custom/apagar",
+                        "custom/reiniciar",
+                        "custom/sesion",
+                        "custom/suspender",
+			"custom/bloquear"
+                ]
+},
+
+	"group/sys": {
+		"orientation": "horizontal",
+                "drawer": {
+                "transition-duration": 500,
+                "transition-left-to-right": false
+                },
+                "modules": ["clock","battery","backlight","pulseaudio",]
+	},
+
+	"group/hardware": {
+		"orientation": "horizontal",
+		"drawer": {
+		"transition-duration": 500,
+		"transition-right-to-left": false
+		},
+		"modules": [
+			"cpu",
+			"memory",
+			"custom/storage",
+			"temperature"
+		]
+	},
+
+        "custom/wallpaper": {
+                "on-click": "exec ~/.config/waybar/scripts/fondoaleatorio.sh",
+                "format": " "
+        },
+
+        "custom/theme-toggle": {
+                "format": "<span color='#ffffff'>󰔎</span>",
+                "tooltip": "Cambiar a tema oscuro",
+                "on-click": "~/.config/waybar/scripts/toggle-waybar-theme.sh"
+        },
+
+        "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "max-length": 30,
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "player-icons": {
+                "default": "<span color='#7aa2f7'></span>",
+        },
+        "status-icons": {
+                "paused": "<span color='#df2d2d'></span>",
+        },
+},
+
+        "tray": {
+                //"icon-size": 18,
+                "spacing": 8,
+       },
+
+        "pulseaudio": {
+                "tooltip": false,
+                "scroll-step": 5,
+                "format": "{icon} {volume}%",
+                "format-muted": "<span color='#df2d2d'>󰝟</span> {volume}%",
+                "on-click":"pactl set-sink-mute @DEFAULT_SINK@ toggle",
+                "on-click-right": "pavucontrol",
+                "format-icons": {
+                "default": [
+                "<span color='#7aa2f7'> </span>",
+                "<span color='#7aa2f7'> </span>",
+                "<span color='#7aa2f7'> </span>"
+            ]
+                }
+        },
+
+        "sway/workspaces": {
+                "disable-scroll": true,
+                "all-outputs": true,
+                "active-only": false,
+                "persistent-workspaces": {
+                "1": [],
+                "2": [],
+                "3": [],
+                "4": [],
+                "5": [],
+                "6": [],
+        },
+                "format": "{icon}",
+                "format-icons": {
+                "focused": "<span color='#fdf4a9' font='12'>󰮯</span>",
+                "default": "<span color='#f7768e' font='12'>󰊠</span>",
+                "persistent": "<span color='#333456'font='8'></span>",
+                "urgent": "<span color='#f7768e' font='12'>󰀨</span>",
+                },
+        },
+
+        "backlight": {
+                "device": "acpi_video1",
+                "format": "{icon} {percent}%",
+                "format-icons": [" ", " ", " ", " ", " ", " ", " ", " ", " "]
+        },
+
+        "battery": {
+                "states": {
+                "good": 95,
+                "warning": 30,
+                "critical": 10
+        },
+                "format": "{icon}  <span color='#F1F1F1'>{capacity}%</span>",
+                "format-charging": "<span color='#9ece6a'></span> <span color='#F1F1F1'>{capacity}%</span>",
+                "format-plugged": "<span color='#9ece6a'></span> <span color='#F1F1F1'>{capacity}%</span>",
+                "format-full": "<span color='#9ece6a'></span> <span color='#F1F1F1'>{capacity}%</span>",
+                "format-alt": "<span color='#F1F1F1'>{time}</span> {icon}",
+                "format-icons": [
+                "<span color='#f7768e'></span>",
+                "<span color='#e0af68'></span>",
+                "<span color='#e0af68'></span>",
+                "<span color='#9ece6a'></span>",
+                "<span color='#9ece6a'></span>"
+                ]
+        },
+
+        "clock": {
+                "timezone": "America/Argentina/Buenos_Aires",
+                "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+                "interval": 60,
+                "format-alt": "{:%Y-%m-%d}",
+        },
+
+        "temperature": {
+                "format": "{icon} {temperatureC}°C",
+                "format-icons": [
+                "<span color='#4CAF50'></span>",
+                "<span color='#8BC34A'></span>",
+                "<span color='#CDDC39'></span>",
+                "<span color='#FFEB3B'></span>",
+                "<span color='#FFC107'></span>",
+                "<span color='#FF9800'></span>",
+                "<span color='#F44336'></span>",
+                "<span color='#D32F2F'></span>"
+                ]
+        },
+
+        "cpu": {                //solo_icono
+                "interval": 2,
+                "format": "<span color='#f7768e'> </span>   {icon}",
+                "format-icons": [
+                "<span color='#4CAF50'>▁</span>",
+                "<span color='#8BC34A'>▂</span>",
+                "<span color='#CDDC39'>▃</span>",
+                "<span color='#FFEB3B'>▄</span>",
+                "<span color='#FFC107'>▅</span>",
+                "<span color='#FF9800'>▆</span>",
+                "<span color='#F44336'>▇</span>",
+                "<span color='#D32F2F'>█</span>"
+                ]
+        },
+
+        "memory": {
+                "interval": 15,
+                "format": "<span color='#7dcfff'> </span>   {icon}",
+                "format-icons": [
+                 "<span color='#4CAF50'>▁</span>",
+                "<span color='#8BC34A'>▂</span>",
+                "<span color='#CDDC39'>▃</span>",
+                "<span color='#FFEB3B'>▄</span>",
+                "<span color='#FFC107'>▅</span>",
+                "<span color='#FF9800'>▆</span>",
+                "<span color='#F44336'>▇</span>",
+                "<span color='#D32F2F'>█</span>"
+                ]
+        },
+
+        "custom/storage": {
+                "interval": 60,
+                "exec": "~/.config/waybar/scripts/custom_storage.sh",
+                "format": "<span color='#e0af68'> </span>   {}",
+                "return-type": "json",
+        },
+
+        "custom/launcher": {
+                "format": "<span color='#f7768e' font='18'></span>",
+                "on-click": "~/.config/waybar/scripts/toggle_rofi.sh",
+        },
+
+        "custom/power": {
+                "format": "<span color='#f7768e' font='18'>⏻</span>",
+                "tooltip": false,
+                "on-click": "~/.config/waybar/scripts/rofi-power.sh",
+        },
+
+        "custom/updates": {
+                "format": "{} <span color='#f7768e' font='14'>󰚰</span>",
+                "exec": "checkupdates | wc -l",
+                "exec-if": "[[ $(checkupdates | wc -l) != 0 ]]",
+                "interval": 28800,
+                "on-click": "foot -e sudo pacman -Syu; pkill -SIGRTMIN+10 waybar",
+                "signal": 10,
+                "tooltip": true,
+                "tooltip-format": "Actualizaciones disponibles: {} paquetes"
+                }
+
+  }
+
+}

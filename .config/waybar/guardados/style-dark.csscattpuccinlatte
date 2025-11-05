@@ -1,0 +1,258 @@
+/*
+border-top-right-radius: 0px 0px;
+        border-bottom-right-radius: 30px 0px;
+        border-top-left-radius: 30px 0px;
+        border-bottom-left-radius: 0px 0px;
+ Catppuccin Latte Theme for Waybar (GTK compatible) */
+
+/* === COLORES CATPPUCCIN LATTE === */
+@define-color base #eff1f5;
+@define-color mantle #e6e9ef;
+@define-color crust #dce0e8;
+@define-color surface0 #ccd0da;
+@define-color surface1 #bcc0cc;
+@define-color surface2 #acb0be;
+@define-color text #4c4f69;
+
+@define-color red #d20f39;
+@define-color maroon #e64553;
+@define-color peach #fe640b;
+@define-color yellow #df8e1d;
+@define-color green #40a02b;
+@define-color teal #179299;
+@define-color sky #04a5e5;
+@define-color sapphire #209fb5;
+@define-color blue #1e66f5;
+@define-color lavender #7287fd;
+
+/* === CONFIGURACIÓN GLOBAL === */
+* {
+    font-family: "Fira Code", "JetBrains Mono", "Noto Sans", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* === BARRA PRINCIPAL === */
+window#waybar {
+    background: @base;
+    border: 1px solid @surface0;
+    border-radius: 8px;
+    margin: 6px;
+}
+
+window#waybar.hidden {
+   opacity: 0.3;
+}
+
+/* === TOOLTIPS === */
+tooltip {
+    background: @mantle;
+    border: 1px solid @surface0;
+    border-radius: 6px;
+    color: @text;
+    font-size: 12px;
+    padding: 6px 10px;
+}
+
+/* === MÓDULOS === */
+#workspaces,
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#tray,
+#mpris,
+#custom-launcher,
+#custom-updates,
+#custom-wallpaper,
+#custom-theme-toggle,
+#custom-headless,
+#custom-storage,
+#custom-apagar,
+#custom-reiniciar,
+#custom-sesion,
+#custom-suspender,
+#custom-bloquear {
+    padding: 6px 10px;
+    margin: 2px 2px;
+    color: @text;
+    border-radius: 6px;
+    border: 1px solid @surface0;
+    background: @surface0;
+}
+
+/* === WORKSPACES === */
+#workspaces {
+    background: @mantle;
+    border: 1px solid @surface0;
+}
+
+#workspaces button {
+    padding: 2px 6px;
+    margin: 0 2px;
+    color: @text;
+    background: transparent;
+    border-radius: 4px;
+}
+
+#workspaces button.focused {
+    background: @lavender;
+    color: @base;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @base;
+}
+
+/* === RELOJ === */
+#clock {
+    background: @lavender;
+    color: @base;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 12px;
+}
+
+/* === BATERÍA === */
+#battery {
+    background: alpha(@green, 0.2);
+    border: 1px solid alpha(@green, 0.5);
+}
+
+#battery.warning {
+    background: alpha(@yellow, 0.2);
+    border: 1px solid @yellow;
+}
+
+#battery.critical {
+    background: alpha(@red, 0.2);
+    border: 1px solid @red;
+    color: @red;
+}
+
+/* === CPU / MEMORIA / TEMPERATURA === */
+#cpu {
+    background: alpha(@red, 0.2);
+    border: 1px solid alpha(@red, 0.5);
+}
+
+#memory {
+    background: alpha(@blue, 0.2);
+    border: 1px solid alpha(@blue, 0.5);
+}
+
+#temperature {
+    background: alpha(@green, 0.2);
+    border: 1px solid alpha(@green, 0.5);
+}
+
+#temperature.critical {
+    background: alpha(@red, 0.2);
+    border: 1px solid @red;
+    color: @red;
+}
+
+/* === AUDIO === */
+#pulseaudio {
+    background: alpha(@teal, 0.2);
+    border: 1px solid alpha(@teal, 0.5);
+}
+
+#pulseaudio.muted {
+    background: alpha(@red, 0.2);
+    border: 1px solid @red;
+    color: @red;
+}
+
+/* === BRILLO === */
+#backlight {
+    background: alpha(@yellow, 0.2);
+    border: 1px solid alpha(@yellow, 0.5);
+}
+
+/* === TRAY === */
+#tray {
+    background: @surface0;
+    border-radius: 6px;
+    padding: 4px 6px;
+}
+
+/* === MPRIS === */
+#mpris {
+    background: alpha(@blue, 0.15);
+    border: 1px solid alpha(@blue, 0.4);
+    font-style: italic;
+}
+
+/* === CUSTOM MODULES === */
+#custom-launcher {
+    background: @red;
+    color: @base;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+#custom-updates {
+    background: alpha(@lavender, 0.15);
+    border: 1px solid alpha(@lavender, 0.4);
+}
+
+#custom-wallpaper {
+    background: alpha(@peach, 0.15);
+    border: 1px solid alpha(@peach, 0.4);
+}
+
+#custom-theme-toggle {
+    background: alpha(@lavender, 0.15);
+    border: 1px solid alpha(@lavender, 0.4);
+}
+
+#custom-headless {
+    background: alpha(@sky, 0.15);
+    border: 1px solid alpha(@sky, 0.4);
+}
+
+#custom-storage {
+    background: alpha(@peach, 0.15);
+    border: 1px solid alpha(@peach, 0.4);
+}
+
+/* === BOTONES DE APAGADO === */
+#custom-apagar {
+    background: alpha(@red, 0.2);
+    border: 1px solid alpha(@red, 0.5);
+    color: @red;
+}
+
+#custom-reiniciar {
+    background: alpha(@yellow, 0.2);
+    border: 1px solid alpha(@yellow, 0.5);
+    color: @yellow;
+}
+
+#custom-sesion {
+    background: alpha(@peach, 0.2);
+    border: 1px solid alpha(@peach, 0.5);
+    color: @peach;
+}
+
+#custom-suspender {
+    background: alpha(@sky, 0.2);
+    border: 1px solid alpha(@sky, 0.5);
+    color: @sky;
+}
+
+#custom-bloquear {
+    background: alpha(@green, 0.2);
+    border: 1px solid alpha(@green, 0.5);
+    color: @green;
+}

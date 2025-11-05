@@ -1,0 +1,207 @@
+*{
+        /*background: #212336;*/	
+	color: #ffffff;
+	/*background: linear-gradient(45deg, #FA8BFF 0%, #2BD2FF 52%, #FA8BFF 90%);*/
+	/*background-color: rgba(30, 30, 30, 0.4);
+	background: rgba(30, 30, 30, 0.4);*/
+}
+
+tooltip {
+	background-color: #1B1A28;
+}
+
+tooltip label {	
+	background-color: #1B1A28;
+}
+
+#waybar {
+	/*background: #1B1A28;*/
+	background-color: rgba(30, 30, 30, 0.4);
+	background: rgba(30, 30, 30, 0.4);
+}
+
+/*#workspaces {
+	background-color: #1B1A28;
+	border-bottom-right-radius: 20px;
+	border-bottom-left-radius: 20px;
+	border-top-left-radius: 20px;
+	border-top-right-radius: 20px;
+	border-image: linear-gradient(45deg, #FA8BFF, #2BD2FF) 1;
+	border-bottom: 2px solid transparent;
+}*/
+
+#workspaces {
+	 background: linear-gradient(45deg, #FA8BFF 0%, #2BD2FF 52%, #FA8BFF 90%);
+}
+
+#workspaces button {
+    color: rgb(0, 238, 255);
+    background: transparent;
+    font-weight: bolder;
+    box-shadow: inset 0 -3px transparent;
+    transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+    padding: 2px 5px;
+}
+
+#workspaces button.active {
+    color: black;
+    border-bottom: 2px solid transparent;
+    /* border-top: 2px solid transparent; */
+    border-image: linear-gradient(45deg, #FA8BFF, #2BD2FF) 1;
+    padding: 0 10px;
+}
+
+#workspaces button.focused {
+    background: black;
+}
+
+#workspaces button.visible {
+    color: rgb(0, 238, 255);
+}
+
+#workspaces button.urgent {
+    background: red;
+    color: black;
+    padding: 0 5px;
+}
+
+#workspaces button:hover {
+    background: black;
+    border: 1px solid transparent;
+    border-image: linear-gradient(45deg, #FA8BFF, #2BD2FF) 1;
+    padding: 0 5px;
+}
+
+#memory {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#custom-storage {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#cpu {
+        padding-left: 10px;
+        padding-right: 10px;
+	border-radius: 8px;
+}
+
+#temperature {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#tray {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#mpris {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	/*border-radius: 8px 8px 8px 8px;*/
+	background-color: #1B1A28;
+}
+
+#pulseaudio {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#battery {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#backlight {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+/*#clock {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}*/
+
+#clock {
+    color: #F38BA8;
+    border-radius: 12px;
+    border-top-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-width: 2px;
+    border-style: solid;
+    border-left-style: none;
+    border-right-style: none;
+    border-left-width: 0px;
+    border-width: 2px;
+    border-color: #F38BA8;
+    margin-right: 5px;
+}	
+
+#custom-wallpaper {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-updates {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-power {
+        padding-left: 10px;
+        padding-right: 10px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-launcher {
+        padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+	border-radius: 8px;
+}
+
+#custom-theme-toggle {
+	padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+        border-radius: 8px;
+}
+
+#custom-apagar,#custom-reiniciar,#custom-sesion,#custom-suspender,#custom-bloquear {
+	background: #ffffff;
+        padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+        border-radius: 8px;
+}
+
+#g4 {
+	background: #123456;
+	padding-left: 9px;
+        padding-right: 12px;
+        color: #ffffff;
+        border-radius: 8px;
+}
